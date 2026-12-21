@@ -2,6 +2,16 @@
 
 用 SwiftUI 与 AppKit 实现的本地 Mac 打卡工具。桌面卡片跟随应用运行，默认位于普通窗口后方，不依赖 WidgetKit 或网络。退出后卡片消失，重新打开会读取原有记录。
 
+## 下载拾日 1.0
+
+适用于 macOS 14 及以上版本，安装包支持 Apple 芯片和 Intel 处理器。
+
+1. 从 [GitHub Releases](https://github.com/xinNit/Shiri/releases) 下载 `Shiri-1.0-macOS-universal.dmg`。
+2. 打开磁盘映像，把「拾日」拖进 Applications 文件夹，然后推出磁盘映像。
+3. 从「应用程序」启动拾日。应用在菜单栏和桌面显示。
+
+此版本使用本地临时签名，未经 Apple 公证。macOS 可能阻止首次启动。请先确认下载来源并核对发布页上的 SHA-256，或按下方说明自行构建。
+
 ## 界面预览
 
 以下截图使用演示记录。
@@ -32,6 +42,8 @@ bash build.sh
 swiftc Model.swift Tools/Tests.swift -o .build/tests
 .build/tests
 ```
+
+使用支持两种架构的 SDK 时，可执行 `bash package.sh` 构建通用版本、运行测试并在 `.build/release/` 生成 DMG。
 
 构建成功后，执行 `open .build/拾日.app` 启动，也可以把应用拖到「应用程序」文件夹。若已运行拾日，请先从菜单栏退出旧版本。
 

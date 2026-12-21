@@ -13,6 +13,13 @@ if [[ ! -e .build/art.icns || Tools/Icon.swift -nt .build/art.icns ]]; then
 fi
 cp .build/art.icns "$app/Contents/Resources/AppIcon.icns"
 cp Info.plist "$app/Contents/Info.plist"
-swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" ./*.swift -o "$app/Contents/MacOS/Shiri"
+if [[ "${1:-}" == "--universal" ]]; then
+  for arch in arm64 x86_64; do
+    swiftc -O -parse-as-library -target "$arch-apple-macosx14.0" ./*.swift -o ".build/Shiri-$arch"
+  done
+  lipo -create .build/Shiri-arm64 .build/Shiri-x86_64 -output "$app/Contents/MacOS/Shiri"
+else
+  swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" ./*.swift -o "$app/Contents/MacOS/Shiri"
+fi
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
